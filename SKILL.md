@@ -1,6 +1,6 @@
 ---
 name: tto-video-posted-sync
-description: Sync "Video posted" counts from TikTok One for Partners (TTO) into the BlueFocus KOL tracker sheet. Use when the user asks to count videos posted per campaign, refresh the TTO column in the Q3/Q4 sheet, or reconcile project video counts across US / Europe / Other regions.
+description: Sync "Video posted" counts from TikTok One for Partners (TTO) into a Feishu KOL tracker sheet. Use when the user asks to count videos posted per campaign, refresh the TTO column in the Q3/Q4 sheet, or reconcile project video counts across US / Europe / Other regions.
 ---
 
 # TTO Video Posted Sync
@@ -16,7 +16,7 @@ One headed browser session does everything:
 1. opens the persistent Chrome profile and waits until the projects table renders
    (if TikTok shows an email-verification challenge, the user clears it in the
    window — the script resumes on its own)
-2. pulls the campaign list (612 Creator marketing projects as of 2026-12)
+2. pulls the creator-marketing campaign list (several hundred projects)
 3. joins sheet rows to campaigns **by column U (Campaign ID)**, then fetches each
    campaign's video count from all three region hosts
 4. prints a dry-run diff; `--apply` writes the total into column I
@@ -48,7 +48,7 @@ but not write, add the app as a collaborator on that wiki space.
 uv run --with playwright python scripts/sync.py --sheet Y26-Q3
 
 # one row, then commit it
-uv run --with playwright python scripts/sync.py --sheet Y26-Q3 --only-name "Arknights" --apply
+uv run --with playwright python scripts/sync.py --sheet Y26-Q3 --only-name "Example-Campaign" --apply
 
 # one campaign id from column U
 uv run --with playwright python scripts/sync.py --sheet Y26-Q3 --only-id 7694136494848311348 --apply
@@ -87,10 +87,9 @@ An empty `subPageCnt` means the campaign is not enrolled in that region → coun
   `000`. The list is therefore fetched as raw text and parsed in Python.
   Never pass campaign IDs through JavaScript numbers.
 - **Column U is the row key, not F and not D.** F holds a parent campaign id
-  shared by up to 46 rows. Matching on the D project name is unreliable: 26
+  shared by dozens of rows. Matching on the D project name is unreliable: many
   campaign names in the list are shared by more than one campaign, and the
-  first hit is often the wrong one (Taobao-TW row 4: by name 0, by U 1, sheet 1).
-  U resolves 135/136 rows in Q3 and 52/52 in Q4.
+  first hit is often the wrong one (a real case: by name 0, by U 1, sheet 1).
 - **Region switching via the URL param does not refetch the list**, but it does
   work for detail pages. The script uses the region hosts directly, so it does
   not depend on UI state at all.

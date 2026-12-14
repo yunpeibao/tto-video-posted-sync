@@ -36,8 +36,8 @@ uv run --with playwright python scripts/sync.py --sheet Y26-Q3 --apply
 ## 怎么工作的
 
 1. 用持久化浏览器 profile 打开 TTO（**必须有头**，无头会被 403）
-2. 拉取项目列表 `PartnerCampaignList`（约 612 个项目）
-3. 用工作日表 **U 列（Campaign ID）** 关联行，避免 F 列（上级 campaign id，多行共用）和重名项目名
+2. 拉取项目列表 `PartnerCampaignList`（数百个项目）
+3. 用工作表 **U 列（Campaign ID）** 关联行，避免 F 列（上级 campaign id，多行共用）和重名项目名
 4. 对每个 campaign 在三个地区 host 上取 `PartnerGetCampaignOverview.subPageCnt.videosListTotalCount`
 5. 三者求和写入 I 列，默认干跑
 
