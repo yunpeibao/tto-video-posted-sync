@@ -1,0 +1,24 @@
+{
+  "feishu_app_id": "",
+  "feishu_app_secret": "",
+  "spreadsheet_token": "<your-feishu-spreadsheet-token>",
+  "sheets": {
+    "Y26-Q3": "<sheet-id-q3>",
+    "Y26-Q4": "<sheet-id-q4>"
+  },
+  "name_column": "D",
+  "id_column": "F",
+  "value_column": "I",
+  "header_rows": 1,
+  "regions": [
+    "us",
+    "eu",
+    "row"
+  ],
+  "region_labels": {
+    "us": "United States",
+    "eu": "Europe",
+    "row": "Other regions"
+  },
+  "campaign_id_column": "U"
+}

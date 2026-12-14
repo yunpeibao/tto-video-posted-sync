@@ -1,0 +1,7 @@
+# local secrets and captured data — never publish
+config.json
+probe_out/
+counts.json
+*.log
+__pycache__/
+.DS_Store
